@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211932-0C72-UnambiguousPositivePartialTransposeDiscriminationOfBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be any integer, let $X=Y=\\mathbb C^n$, and let $L_n=\\{1,\\ldots,n\\}^2$. For every orthonormal locally diagonal orthogonally invariant (LDOI) basis $(|\\phi_s\\rangle)_{s\\in L_n}$ of $X\\otimes Y$ as specified below, does there exist a positive operator-valued measure $(M_o)_{o\\in L_n\\cup\\{\\bot\\}}$ satisfying\n\n$$\n\\begin{gathered}\nM_\\bot+\\sum_{s\\in L_n}M_s=I_{X\\otimes Y},\\\\\nM_o\\succeq0,\\qquad T_X(M_o)\\succeq0\n\\qquad (o\\in L_n\\cup\\{\\bot\\}),\\\\\n\\langle\\phi_s|M_s|\\phi_s\\rangle>0\n\\qquad (s\\in L_n),\\\\\n\\langle\\phi_t|M_s|\\phi_t\\rangle=0\n\\qquad (s,t\\in L_n,\\ s\\ne t).\n\\end{gathered}\n$$\n\nHere $\\bot$ is the inconclusive outcome and $T_X$ is partial transpose on the first subsystem.",
+          "title": "Can every orthonormal LDOI basis be unambiguously distinguished by PPT measurements?",
+          "value": "The conjecture asks whether a measurement with positive partial transpose can identify each state in every orthonormal LDOI basis with positive probability and zero probability of a wrong label."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为任意整数，$X=Y=\\mathbb C^n$，$L_n=\\{1,\\ldots,n\\}^2$。对 $X\\otimes Y$ 的每一组按下文定义的局部对角正交不变（LDOI）正交归一基 $(|\\phi_s\\rangle)_{s\\in L_n}$，是否存在正算子值测量 $(M_o)_{o\\in L_n\\cup\\{\\bot\\}}$，满足\n\n$$\n\\begin{gathered}\nM_\\bot+\\sum_{s\\in L_n}M_s=I_{X\\otimes Y},\\\\\nM_o\\succeq0,\\qquad T_X(M_o)\\succeq0\n\\qquad (o\\in L_n\\cup\\{\\bot\\}),\\\\\n\\langle\\phi_s|M_s|\\phi_s\\rangle>0\n\\qquad (s\\in L_n),\\\\\n\\langle\\phi_t|M_s|\\phi_t\\rangle=0\n\\qquad (s,t\\in L_n,\\ s\\ne t).\n\\end{gathered}\n$$\n\n其中 $\\bot$ 表示无结论结果，$T_X$ 表示对第一子系统取偏转置。",
+          "title": "每组正交归一 LDOI 基都能用 PPT 测量作无歧义判别吗？",
+          "value": "这项猜想询问正偏转置测量能否以正概率识别每组 LDOI 正交归一基的每个基态，同时使误判概率为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Vincent Russo"
+        ],
+        "locator": "Section Four, Conjecture One, page twenty. The basis is defined in Definition Six and Equation Twenty-One on page nine. The partial transpose and the PPT measurement conditions appear on pages three and four.",
+        "path": "README.md",
+        "prior_credit": "Nathaniel Johnston and Vincent Russo proposed this conjecture in the conclusion of their paper.",
+        "revision": "2c3fed132bb0fef3b8edb75330f718a9078b5e1b",
+        "sha256": "9250a3d0fddf117cf4091acc0e8a1b9e7c84394931ee3e84d72cfae0d4603325"
+      },
+      "state": "preparing",
+      "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
+    }
+  }
 }
