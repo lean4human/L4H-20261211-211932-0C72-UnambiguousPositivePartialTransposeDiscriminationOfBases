@@ -32,8 +32,8 @@
         "locator": "Section Four, Conjecture One, page twenty. The basis is defined in Definition Six and Equation Twenty-One on page nine. The partial transpose and the PPT measurement conditions appear on pages three and four.",
         "path": "README.md",
         "prior_credit": "Nathaniel Johnston and Vincent Russo proposed this conjecture in the conclusion of their paper.",
-        "revision": "2c3fed132bb0fef3b8edb75330f718a9078b5e1b",
-        "sha256": "9250a3d0fddf117cf4091acc0e8a1b9e7c84394931ee3e84d72cfae0d4603325"
+        "revision": "1dac94b6065f69ea219c60466c4fcbf5cc265a21",
+        "sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622"
       },
       "state": "preparing",
       "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
