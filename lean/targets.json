@@ -24,6 +24,30 @@
           "value": "这项猜想询问正偏转置测量能否以正概率识别每组 LDOI 正交归一基的每个基态，同时使误判概率为零。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and dimensions zero and one are excluded by the paper scope. Zero off-diagonal coefficients, arbitrary diagonal coefficients and a zero inconclusive effect are allowed. The cross-label constraint applies only to distinct labels.",
+        "correspondence": {
+          "conclusion": "For every such input basis there is a complete family of effects, including one inconclusive effect. Each effect and its first partial transpose are positive semidefinite, each correct label has positive probability, and every incorrect conclusive label has zero probability.",
+          "correspondence": "The finite product indexes standard coordinates and states. Orthonormal rows express square unitarity, the three state branches follow the source formula, and the optional label adds the inconclusive outcome. The real quadratic form of a Hermitian effect gives the conditional probability.",
+          "definitions": "Definition Six and Equation Twenty-One give the unitary and coefficient matrix parametrization. Equation One fixes the first partial transpose. The measurement conditions use the positive cone and normalization from Equation Four.",
+          "hypotheses": "The two finite local complex spaces have the same dimension, at least two. The unitary is square, the other matrix is complex and square, and each reversed pair of off-diagonal coefficients has squared magnitudes summing to one.",
+          "reviewer": "site-review-gbPvMA6QC4IYTMrat_pJLbC7xGuoz3hQ1XUI7wdvQ-8",
+          "scope": "The frozen proposition has the affirmative direction of the original conjecture. The quantifiers range over all the bases of Definition Six. The Fourier ensemble and the questions about optimal average success are independent.",
+          "source_statement": "Johnston and Russo ask in Conjecture One on page twenty whether every orthonormal locally diagonal orthogonally invariant basis can be unambiguously distinguished by positive partial transpose measurements."
+        },
+        "dependencies": "The target only imports Mathlib and uses finite sums, complex arithmetic and conjugation, norm squares and finite matrices. It states the complete feasibility claim from definitions.",
+        "domains": "The local coordinates range over two copies of the same finite index type. States are complex vectors on their product and effects are complex matrices on the product. The outcomes consist of the product labels and one extra case.",
+        "evidence": {
+          "audit_sha256": "c341ea4d3f82abdcd7446f933db574b37f6104922791c6e53cb6e92a71c08b08",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e6eda6f3db163ee60772e49cca434716a0f3967fb936b551776e5ea402ddcc81"
+        },
+        "nonvacuity": "Identity unitary and opposite coefficients of one and zero in each off-diagonal pair give a standard product basis, up to indexing and phases, with a projective measurement and a zero inconclusive effect. The Bell basis of Example Eight is another admissible input.",
+        "preparer": "site-publication-1dac94b6065f69ea219c60466c4fcbf5cc265a21",
+        "reviewer": "site-review-gbPvMA6QC4IYTMrat_pJLbC7xGuoz3hQ1XUI7wdvQ-8",
+        "source_sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622",
+        "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -35,7 +59,7 @@
         "revision": "1dac94b6065f69ea219c60466c4fcbf5cc265a21",
         "sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
     }
   }
