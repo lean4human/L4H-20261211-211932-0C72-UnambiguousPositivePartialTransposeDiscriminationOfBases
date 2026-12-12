@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be any integer, let $X=Y=\\mathbb C^n$, and let $L_n=\\{1,\\ldots,n\\}^2$.",
+      "id": "dimension-and-labels",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    let Index := Fin n × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\phi_{i,i}\\rangle &= \\sum_{k=1}^n u_{i,k}|k,k\\rangle &&(1\\le i\\le n),\\\\",
+      "id": "unitary-and-diagonal-states",
+      "lean_fragment": "    ∀ U A : Matrix (Fin n) (Fin n) ℂ,\n      (∀ i j, Finset.univ.sum (fun k => U i k * star (U j k)) =\n        (if i = j then 1 else 0)) →\n      (∀ i j, i ≠ j → Complex.normSq (A i j) + Complex.normSq (A j i) = 1) →\n      let state : Index → Index → ℂ :=\n        fun label coord =>\n          let i := label.1\n          let j := label.2\n          if i = j then\n            Finset.univ.sum fun k : Fin n => U i k * ket (k, k) coord",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|i,j\\rangle=|i\\rangle\\otimes|j\\rangle$ for the standard product basis. Take any unitary $n\\times n$ matrix $U=(u_{i,k})$ and any complex $n\\times n$ matrix $A=(a_{i,j})$ satisfying $|a_{i,j}|^2+|a_{j,i}|^2=1$ for all distinct $i,j$. The basis states are",
+      "id": "coefficient-normalization",
+      "lean_fragment": "    ∀ U A : Matrix (Fin n) (Fin n) ℂ,\n      (∀ i j, Finset.univ.sum (fun k => U i k * star (U j k)) =\n        (if i = j then 1 else 0)) →\n      (∀ i j, i ≠ j → Complex.normSq (A i j) + Complex.normSq (A j i) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\phi_{i,j}\\rangle &= a_{i,j}|i,j\\rangle+\\overline{a_{j,i}}|j,i\\rangle &&(1\\le i<j\\le n),\\\\\n|\\phi_{j,i}\\rangle &= a_{j,i}|i,j\\rangle-\\overline{a_{i,j}}|j,i\\rangle &&(1\\le i<j\\le n).",
+      "id": "off-diagonal-states",
+      "lean_fragment": "      let state : Index → Index → ℂ :=\n        fun label coord =>\n          let i := label.1\n          let j := label.2\n          if i = j then\n            Finset.univ.sum fun k : Fin n => U i k * ket (k, k) coord\n          else if i < j then\n            A i j * ket (i, j) coord + star (A j i) * ket (j, i) coord\n          else\n            A i j * ket (j, i) coord - star (A j i) * ket (i, j) coord",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diagonal entries of $A$ are arbitrary.",
+      "id": "arbitrary-coefficient-diagonal",
+      "lean_fragment": "      (∀ i j, i ≠ j → Complex.normSq (A i j) + Complex.normSq (A j i) = 1) →\n      let state : Index → Index → ℂ :=\n        fun label coord =>\n          let i := label.1\n          let j := label.2\n          if i = j then\n            Finset.univ.sum fun k : Fin n => U i k * ket (k, k) coord\n          else if i < j then\n            A i j * ket (i, j) coord + star (A j i) * ket (j, i) coord\n          else\n            A i j * ket (j, i) coord - star (A j i) * ket (i, j) coord",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive operator-valued measure $(M_o)_{o\\in L_n\\cup\\{\\bot\\}}$ satisfying",
+      "id": "outcome-family",
+      "lean_fragment": "      ∃ effects : Option Index → Matrix Index Index ℂ,\n        (∀ outcome, positive (effects outcome) ∧ positive (partialTranspose (effects outcome))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$M\\succeq 0$ means that $M$ is Hermitian positive semidefinite.",
+      "id": "hermitian-positivity",
+      "lean_fragment": "    let expectation : Matrix Index Index ℂ → (Index → ℂ) → ℂ :=\n      fun operator vector =>\n        Finset.univ.sum fun x =>\n          Finset.univ.sum fun y => star (vector x) * operator x y * vector y\n    let positive : Matrix Index Index ℂ → Prop :=\n      fun operator =>\n        (∀ x y, operator x y = star (operator y x)) ∧\n          (∀ vector, 0 ≤ Complex.re (expectation operator vector))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the standard product basis, $(T_X(M))_{(i,j),(k,\\ell)}=M_{(k,j),(i,\\ell)}$.",
+      "id": "first-partial-transpose",
+      "lean_fragment": "    let partialTranspose : Matrix Index Index ℂ → Matrix Index Index ℂ :=\n      fun operator x y => operator (y.1, x.2) (x.1, y.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_o\\succeq0,\\qquad T_X(M_o)\\succeq0\n\\qquad (o\\in L_n\\cup\\{\\bot\\}),\\\\",
+      "id": "ppt-for-all-outcomes",
+      "lean_fragment": "        (∀ outcome, positive (effects outcome) ∧ positive (partialTranspose (effects outcome))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_\\bot+\\sum_{s\\in L_n}M_s=I_{X\\otimes Y},\\\\",
+      "id": "povm-completeness",
+      "lean_fragment": "        (∀ x y : Index, Finset.univ.sum (fun outcome => effects outcome x y) =\n          (if x = y then 1 else 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle\\phi_s|M_s|\\phi_s\\rangle>0\n\\qquad (s\\in L_n),\\\\",
+      "id": "correct-label-probability",
+      "lean_fragment": "        (∀ label : Index, 0 < Complex.re (expectation (effects (some label)) (state label))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle\\phi_t|M_s|\\phi_t\\rangle=0\n\\qquad (s,t\\in L_n,\\ s\\ne t).",
+      "id": "zero-wrong-label-probability",
+      "lean_fragment": "        (∀ label input : Index, label ≠ input →\n          Complex.re (expectation (effects (some label)) (state input)) = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1dac94b6065f69ea219c60466c4fcbf5cc265a21",
+  "reading": {
+    "en": {
+      "contribution": "The formalization builds the bases from a unitary matrix and a square complex coefficient matrix, and states the existence of a measurement with a positive matching probability for every state and zero probability for every wrong label.",
+      "credit": "Nathaniel Johnston and Vincent Russo proposed the conjecture in Section Four of their paper on distinguishability of locally diagonal orthogonally invariant quantum states. Definition Six and the preliminaries supply the basis and measurement conventions.",
+      "motivation": "The conjecture asks whether a measurement with positive partial transpose can sometimes identify each state in any orthonormal basis of the specified symmetry class, while allowing an inconclusive outcome and forbidding incorrect labels.",
+      "statement": "Let $n\\ge 2$ be any integer, let $X=Y=\\mathbb C^n$, and let $L_n=\\{1,\\ldots,n\\}^2$. For every orthonormal locally diagonal orthogonally invariant (LDOI) basis $(|\\phi_s\\rangle)_{s\\in L_n}$ of $X\\otimes Y$ as specified below, does there exist a positive operator-valued measure $(M_o)_{o\\in L_n\\cup\\{\\bot\\}}$ satisfying\n\n$$\n\\begin{gathered}\nM_\\bot+\\sum_{s\\in L_n}M_s=I_{X\\otimes Y},\\\\\nM_o\\succeq0,\\qquad T_X(M_o)\\succeq0\n\\qquad (o\\in L_n\\cup\\{\\bot\\}),\\\\\n\\langle\\phi_s|M_s|\\phi_s\\rangle>0\n\\qquad (s\\in L_n),\\\\\n\\langle\\phi_t|M_s|\\phi_t\\rangle=0\n\\qquad (s,t\\in L_n,\\ s\\ne t).\n\\end{gathered}\n$$\n\nHere $\\bot$ is the inconclusive outcome and $T_X$ is partial transpose on the first subsystem.",
+      "title": "Can every orthonormal LDOI basis be unambiguously distinguished by PPT measurements?"
+    },
+    "zh": {
+      "contribution": "形式化从酉矩阵与同阶复系数矩阵构造基，断言存在具有正偏转置的测量，使每个态获得正确标签的概率严格为正，获得任何错标签的概率为零。",
+      "credit": "Nathaniel Johnston 与 Vincent Russo 在关于局部对角正交不变量子态判别的论文第四节提出猜想。基的构造见定义六，测量条件见论文预备部分。",
+      "motivation": "这项猜想询问，在允许无结论且禁止误判的条件下，具有正偏转置的测量能否对这种对称性下的每一组正交归一基，以正概率识别其中的每个态。",
+      "statement": "设 $n\\ge 2$ 为任意整数，$X=Y=\\mathbb C^n$，$L_n=\\{1,\\ldots,n\\}^2$。对 $X\\otimes Y$ 的每一组按下文定义的局部对角正交不变（LDOI）正交归一基 $(|\\phi_s\\rangle)_{s\\in L_n}$，是否存在正算子值测量 $(M_o)_{o\\in L_n\\cup\\{\\bot\\}}$，满足\n\n$$\n\\begin{gathered}\nM_\\bot+\\sum_{s\\in L_n}M_s=I_{X\\otimes Y},\\\\\nM_o\\succeq0,\\qquad T_X(M_o)\\succeq0\n\\qquad (o\\in L_n\\cup\\{\\bot\\}),\\\\\n\\langle\\phi_s|M_s|\\phi_s\\rangle>0\n\\qquad (s\\in L_n),\\\\\n\\langle\\phi_t|M_s|\\phi_t\\rangle=0\n\\qquad (s,t\\in L_n,\\ s\\ne t).\n\\end{gathered}\n$$\n\n其中 $\\bot$ 表示无结论结果，$T_X$ 表示对第一子系统取偏转置。",
+      "title": "每组正交归一 LDOI 基都能用 PPT 测量作无歧义判别吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211932-0C72-UnambiguousPositivePartialTransposeDiscriminationOfBases",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and dimensions zero and one are excluded by the paper scope. Zero off-diagonal coefficients, arbitrary diagonal coefficients and a zero inconclusive effect are allowed. The cross-label constraint applies only to distinct labels.",
+    "correspondence": {
+      "conclusion": "For every such input basis there is a complete family of effects, including one inconclusive effect. Each effect and its first partial transpose are positive semidefinite, each correct label has positive probability, and every incorrect conclusive label has zero probability.",
+      "correspondence": "The finite product indexes standard coordinates and states. Orthonormal rows express square unitarity, the three state branches follow the source formula, and the optional label adds the inconclusive outcome. The real quadratic form of a Hermitian effect gives the conditional probability.",
+      "definitions": "Definition Six and Equation Twenty-One give the unitary and coefficient matrix parametrization. Equation One fixes the first partial transpose. The measurement conditions use the positive cone and normalization from Equation Four.",
+      "hypotheses": "The two finite local complex spaces have the same dimension, at least two. The unitary is square, the other matrix is complex and square, and each reversed pair of off-diagonal coefficients has squared magnitudes summing to one.",
+      "reviewer": "site-review-gbPvMA6QC4IYTMrat_pJLbC7xGuoz3hQ1XUI7wdvQ-8",
+      "scope": "The frozen proposition has the affirmative direction of the original conjecture. The quantifiers range over all the bases of Definition Six. The Fourier ensemble and the questions about optimal average success are independent.",
+      "source_statement": "Johnston and Russo ask in Conjecture One on page twenty whether every orthonormal locally diagonal orthogonally invariant basis can be unambiguously distinguished by positive partial transpose measurements."
+    },
+    "dependencies": "The target only imports Mathlib and uses finite sums, complex arithmetic and conjugation, norm squares and finite matrices. It states the complete feasibility claim from definitions.",
+    "domains": "The local coordinates range over two copies of the same finite index type. States are complex vectors on their product and effects are complex matrices on the product. The outcomes consist of the product labels and one extra case.",
+    "nonvacuity": "Identity unitary and opposite coefficients of one and zero in each off-diagonal pair give a standard product basis, up to indexing and phases, with a projective measurement and a zero inconclusive effect. The Bell basis of Example Eight is another admissible input.",
+    "preparer": "site-publication-1dac94b6065f69ea219c60466c4fcbf5cc265a21",
+    "reviewer": "site-review-gbPvMA6QC4IYTMrat_pJLbC7xGuoz3hQ1XUI7wdvQ-8",
+    "source_sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622",
+    "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Vincent Russo"
+    ],
+    "locator": "Section Four, Conjecture One, page twenty. The basis is defined in Definition Six and Equation Twenty-One on page nine. The partial transpose and the PPT measurement conditions appear on pages three and four.",
+    "path": "README.md",
+    "prior_credit": "Nathaniel Johnston and Vincent Russo proposed this conjecture in the conclusion of their paper.",
+    "revision": "1dac94b6065f69ea219c60466c4fcbf5cc265a21",
+    "sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622"
+  },
+  "source_digest": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622",
+  "sources": {
+    "README.md": {
+      "sha256": "10a19126c4cabca4d57e361269fba7326b111029e68082abf88000f23062c622"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let Index := Fin n × Fin n\n    let ket : Index → Index → ℂ :=\n      fun label coord => if coord = label then 1 else 0\n    let expectation : Matrix Index Index ℂ → (Index → ℂ) → ℂ :=\n      fun operator vector =>\n        Finset.univ.sum fun x =>\n          Finset.univ.sum fun y => star (vector x) * operator x y * vector y\n    let positive : Matrix Index Index ℂ → Prop :=\n      fun operator =>\n        (∀ x y, operator x y = star (operator y x)) ∧\n          (∀ vector, 0 ≤ Complex.re (expectation operator vector))\n    let partialTranspose : Matrix Index Index ℂ → Matrix Index Index ℂ :=\n      fun operator x y => operator (y.1, x.2) (x.1, y.2)\n    ∀ U A : Matrix (Fin n) (Fin n) ℂ,\n      (∀ i j, Finset.univ.sum (fun k => U i k * star (U j k)) =\n        (if i = j then 1 else 0)) →\n      (∀ i j, i ≠ j → Complex.normSq (A i j) + Complex.normSq (A j i) = 1) →\n      let state : Index → Index → ℂ :=\n        fun label coord =>\n          let i := label.1\n          let j := label.2\n          if i = j then\n            Finset.univ.sum fun k : Fin n => U i k * ket (k, k) coord\n          else if i < j then\n            A i j * ket (i, j) coord + star (A j i) * ket (j, i) coord\n          else\n            A i j * ket (j, i) coord - star (A j i) * ket (i, j) coord\n      ∃ effects : Option Index → Matrix Index Index ℂ,\n        (∀ outcome, positive (effects outcome) ∧ positive (partialTranspose (effects outcome))) ∧\n        (∀ x y : Index, Finset.univ.sum (fun outcome => effects outcome x y) =\n          (if x = y then 1 else 0)) ∧\n        (∀ label : Index, 0 < Complex.re (expectation (effects (some label)) (state label))) ∧\n        (∀ label input : Index, label ≠ input →\n          Complex.re (expectation (effects (some label)) (state input)) = 0)\n",
+    "state": "preparing",
+    "target_digest": "8cfeb6ad1fd35c083680242aafd58000de4c68b3373b6e050970a0bd336b3940"
+  },
+  "target_id": "proposition"
+}
